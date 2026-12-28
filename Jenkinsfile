@@ -23,16 +23,16 @@ pipeline {
             }
         }
         stage('SonarQube Analysis') {
-            steps {
-                withSonarQubeEnv('SonarQube') {
-                    sh '''
-                    mvn sonar:sonar \
-                    -Dsonar.projectKey=petclinic \
-                    -Dsonar.projectName=PetClinic
-                    '''
-                }
-            }
+    steps {
+        withSonarQubeEnv('SonarQube') {
+            sh '''
+            mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.3.1.6276:sonar \
+            -Dsonar.projectKey=petclinic \
+            -Dsonar.projectName=PetClinic
+            '''
         }
+    }
+}
         stage('Docker Build') {
             steps {
                 sh '''
