@@ -1,0 +1,24 @@
+---
+- name: Install DevOps tools
+  hosts: workers
+  become: yes
+
+  tasks:
+    - name: Update packages
+      apt:
+        update_cache: yes
+
+    - name: Install tools
+      apt:
+        name:
+          - git
+          - docker.io
+          - openjdk-17-jdk
+          - python3
+        state: present
+
+    - name: Start Docker
+      service:
+        name: docker
+        state: started
+        enabled: yes

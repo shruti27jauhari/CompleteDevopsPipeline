@@ -1,0 +1,39 @@
+# Eclipse
+.settings/
+.classpath
+.project
+bin/
+
+# IntelliJ IDEA
+.idea
+*.iml
+
+# VS Code
+.vscode
+
+# Maven
+target/
+
+# OS
+.DS_Store
+.terraform/
+*.tfstate
+*.tfstate.*
+*.pem
+terraform.tfvars
+ansible/inventory
+target/
+
+target/
+*.class
+*.pem
+*.key
+.env
+.env.*
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+.kube/
+.terraform/
